@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+        <%= titulo %> · Para estudiantes con interés real
+    </title>
+    <link rel="stylesheet" href="/css/estilos.css">
+</head>
+
+<body>
+    <header>
+
+        <nav>
+
+            <a href="/reservas">
+                Reservas
+            </a>
+
+            <% if (usuario) { %>
+
+                <a href="/reservas/nueva">
+                    Nueva reserva
+                </a>
+
+                <span>
+                    Sesión: <%= usuario.email %>
+                </span>
+
+                <form action="/auth/salir" method="post">
+
+                    <button type="submit">
+                        Cerrar sesión
+                    </button>
+
+                </form>
+
+                <% } else { %>
+
+                    <a href="/auth/registro">
+                        Crear cuenta
+                    </a>
+
+                    <a href="/auth/login">
+                        Iniciar sesión
+                    </a>
+
+                    <% } %>
+
+        </nav>
+
+    </header>
+    <main class="contenedor">
+        <%- body %>
+    </main>
+    <footer class="pie">
+        <p>Solicitud <%= solicitudId %>
+        </p>
+    </footer>
+</body>
+
+</html>

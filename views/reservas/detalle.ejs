@@ -1,0 +1,43 @@
+<article class="detalle">
+    <p class="etiqueta">
+        <%= sala.fecha %>
+    </p>
+
+    <h1>
+        <%= sala.estudiante %>
+    </h1>
+
+    <p class="email">
+        <%= sala.email %>
+    </p>
+
+    <p><%= sala.sala %></p>
+    <p><%= sala.turno %></p>
+    <p><%= sala.personas %></p>
+
+    <% if (usuario) { %>
+        <p>
+            <a class="boton" href="/reservas/<%= sala.id %>/editar">
+                Editar reserva
+            </a><br><br>
+
+            <a class="boton" href="/reservas/<%= sala.id %>/estado">
+                Cambiar estado
+            </a><br><br>
+
+            <a class="boton" href="/reservas/<%= sala.id %>/eliminar">
+                Eliminar reserva
+            </a><br><br>
+
+            <a class="boton" href="/reservas/nueva">
+                Nueva reserva
+            </a>
+        </p>
+    <% } %>
+
+    <p>
+        <a class="boton" href="/reservas">
+            Volver al listado
+        </a>
+    </p>
+</article>
