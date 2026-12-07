@@ -61,38 +61,6 @@ async function ingresar(req, res, next) {
   });
 }
 
-function verSesion(req, res) {
-  if (!req.session.usuario) {
-    return res.status(401).json({
-      error: "Iniciá sesión."
-    });
-  }
-
-  res.json({
-    usuario: req.session.usuario
-  });
-}
-
-function salir(req, res, next) {
-  req.session.destroy((error) => {
-
-    if (error) {
-      return next(error);
-    }
-
-    res.clearCookie(
-      nombreCookie,
-      opcionesCookie
-    );
-
-    if (esApi(req)) {
-      return res.sendStatus(204);
-    }
-
-    res.redirect(303, "/auth/login");
-  });
-}
-
 function manejarErrorAuth(error, req, res, next) {
   if (!error.estadoAuth) {
     return next(error);
@@ -122,6 +90,39 @@ function manejarErrorAuth(error, req, res, next) {
     }
   );
 }
+
+function verSesion(req, res) {
+  if (!req.session.usuario) {
+    return res.status(401).json({
+      error: "Iniciá sesión."
+    });
+  }
+
+  res.json({
+    usuario: req.session.usuario
+  });
+}
+
+function salir(req, res, next) {
+  req.session.destroy((error) => {
+
+    if (error) {
+      return next(error);
+    }
+
+    res.clearCookie(
+      nombreCookie,
+      opcionesCookie
+    );
+
+    if (esApi(req)) {
+      return res.status(204).end();
+    }
+
+    res.redirect(303, "/auth/login");
+  });
+}
+
 
 module.exports = {
   mostrarRegistro,

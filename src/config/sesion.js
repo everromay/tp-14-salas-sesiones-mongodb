@@ -18,6 +18,10 @@ function crearSesion() {
     collectionName: "sesiones",
   });
 
+  almacen.on("error", (error) => {
+    console.error("Error del almacén de sesiones:", error.name);
+  });
+
   return session({
     name: nombreCookie,
     secret: process.env.SESSION_SECRET,
@@ -31,18 +35,8 @@ function crearSesion() {
   });
 }
 
-function compartirUsuario(req, res, next) {
-
-  res.locals.usuario = req.session.usuario ?? null;
-
-  res.set("Cache-Control", "no-store");
-
-  next();
-}
-
 module.exports = {
   crearSesion,
   nombreCookie,
   opcionesCookie,
-  compartirUsuario
 };

@@ -93,8 +93,6 @@ async function autenticar(datos) {
 
   const publico = usuarioPublico(usuario);
 
-  console.log("PUBLICO:", publico);
-
   return publico;
 }
 

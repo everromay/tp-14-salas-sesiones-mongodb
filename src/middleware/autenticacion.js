@@ -1,5 +1,5 @@
 function exigirSesion(req, res, next) {
-  if (req.session.usuario) {
+  if (req.session?.usuario) {
     return next();
   }
 
