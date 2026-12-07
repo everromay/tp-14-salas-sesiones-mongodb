@@ -35,8 +35,14 @@ function crearSesion() {
   });
 }
 
+function compartirUsuario(req, res, next) {
+  res.locals.usuario = req.session.usuario || null;
+  next();
+}
+
 module.exports = {
   crearSesion,
+  compartirUsuario,
   nombreCookie,
   opcionesCookie,
 };

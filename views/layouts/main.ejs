@@ -1,64 +1,46 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>
-        <%= titulo %> · Para estudiantes con interés real
-    </title>
-    <link rel="stylesheet" href="/css/estilos.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= titulo %> | Reservas de salas</title>
+  <link rel="stylesheet" href="/css/estilos.css">
 </head>
-
 <body>
-    <header>
+  <header class="encabezado">
+    <a class="marca" href="/">
+      <span>Reservas de salas</span>
+    </a>
 
-        <nav>
+    <nav aria-label="Navegación principal">
+      <a href="/">Inicio</a>
+      <a href="/reservas">Reservas</a>
 
-            <a href="/reservas">
-                Reservas
-            </a><br><br>
+      <% if (usuario) { %>
+        <a href="/reservas/nueva">Nueva reserva</a>
+      <% } %>
 
-            <% if (usuario) { %>
+      <a href="/estado">Estado</a>
 
-                <a href="/reservas/nueva">
-                    Nueva reserva
-                </a>
+      <% if (usuario) { %>
+        <span>Sesión: <%= usuario.email %></span>
 
-                <span>
-                    Sesión: <%= usuario.email %>
-                </span>
+        <form action="/auth/salir" method="POST">
+          <button type="submit">Cerrar sesión</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/registro">Crear cuenta</a>
+        <a href="/auth/login">Iniciar sesión</a>
+      <% } %>
+    </nav>
+  </header>
 
-                <form action="/auth/salir" method="post">
+  <main class="contenedor">
+    <%- body %>
+  </main>
 
-                    <button type="submit">
-                        Cerrar sesión
-                    </button>
-
-                </form>
-
-                <% } else { %>
-
-                    <a href="/auth/registro">
-                        Crear cuenta
-                    </a><br><br>
-
-                    <a href="/auth/login">
-                        Iniciar sesión
-                    </a>
-
-                    <% } %>
-
-        </nav>
-
-    </header>
-    <main class="contenedor">
-        <%- body %>
-    </main>
-    <footer class="pie">
-        <p>Solicitud <%= solicitudId %>
-        </p>
-    </footer>
+  <footer class="pie">
+    <p>Solicitud: <%= solicitudId %></p>
+  </footer>
 </body>
-
 </html>

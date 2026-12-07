@@ -7,7 +7,7 @@ const {
     medirDuracion,
 } = require("./middleware/solicitudes");
 const { crearManejadorErrores } = require("./middleware/errores");
-const { crearSesion } = require("./config/sesion");
+const { crearSesion, compartirUsuario } = require("./config/sesion");
 const { crearControladorReservas } = require("./controladores/reservas");
 const { crearRutasReservas } = require("./rutas/reservas");
 const { crearRutasReservasApi } = require("./rutas/reservas-api");
@@ -27,6 +27,7 @@ function crearApp({ servicioReservas, formatoRegistro }) {
     app.use(express.json());
 
     app.use(crearSesion());
+    app.use(compartirUsuario);
 
     app.use("/auth", crearRouterAuth());
 

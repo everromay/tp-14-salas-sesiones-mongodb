@@ -5,11 +5,9 @@ function crearRouterAuth() {
   const router = express.Router();
 
   router.get("/registro", auth.mostrarRegistro);
-
-  router.get("/login", auth.mostrarLogin);
-
   router.post("/registro", auth.registrar);
 
+  router.get("/login", auth.mostrarLogin);
   router.post("/login", auth.ingresar);
 
   router.post("/salir", auth.salir);
