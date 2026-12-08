@@ -2,12 +2,6 @@ const mongoose = require('mongoose');
 
 const reservaSchema = new mongoose.Schema(
     {
-        usuarioId: {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Usuario",
-            required: true,
-            index: true
-        },
         estudiante: { type: String, required: true, trim: true },
         email: {
             type: String, required: true, trim: true, match: /@/
