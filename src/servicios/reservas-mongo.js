@@ -36,28 +36,23 @@ function comprobarId(id) {
 }
 
 function crearServicioReservasMongo() {
-    async function listar(sala, turno) {
-        const filtroReserva = {};
-        if (sala !== undefined) {
-            if (typeof sala !== "string" || !sala.trim()) {
-                const error = new Error("Sala no válida");
-                error.codigo = "FILTRO_INVALIDO";
-                throw error;
-            }
-            filtroReserva.sala = sala.trim();
-        }
+    async function listar(sala) {
+    const filtro = {};
 
-        if (turno !== undefined) {
-            if (typeof turno !== "string" || !turno.trim()) {
-                const error = new Error("Turno no válido");
-                error.codigo = "FILTRO_INVALIDO";
-                throw error;
-            }
-            filtroReserva.turno = turno.trim();
-        }
-        const documentos = await Reserva.find(filtroReserva).lean();
-        return documentos.map(representarReserva);
+    if (sala !== undefined) {
+      if (typeof sala !== "string" || !sala.trim()) {
+        const error = new Error("El filtro de sala no es válido.");
+        error.codigo = "FILTRO_INVALIDO";
+        throw error;
+      }
+
+      filtro.sala = sala.trim();
     }
+
+    const documentos = await Reserva.find(filtro).lean();
+
+    return documentos.map(representarReserva);
+  }
 
     async function contar() {
         return await Reserva.countDocuments({});

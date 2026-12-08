@@ -1,6 +1,7 @@
 const express = require("express");
 const { validarReserva } = require("../middleware/reservas");
 const { validarCambioReserva } = require("../middleware/cambios-reservas");
+const { exigirSesion } = require("../middleware/autenticacion");
 
 function crearRutasReservasApi(controlador) {
     const router = express.Router();
@@ -11,13 +12,13 @@ function crearRutasReservasApi(controlador) {
 
     router.get("/:id", controlador.mostrarDetalleApi);
 
-    router.post("/", validarReserva, controlador.crearApi);
+    router.post("/", exigirSesion, validarReserva, controlador.crearApi);
 
-    router.put("/:id", validarCambioReserva, controlador.reemplazarApi);
+    router.put("/:id", exigirSesion, validarCambioReserva, controlador.reemplazarApi);
 
-    router.patch("/:id", validarCambioReserva, controlador.modificarApi);
+    router.patch("/:id", exigirSesion, validarCambioReserva, controlador.modificarApi);
 
-    router.delete("/:id", controlador.eliminarApi);
+    router.delete("/:id", exigirSesion, controlador.eliminarApi);
     
     return router;
 }
